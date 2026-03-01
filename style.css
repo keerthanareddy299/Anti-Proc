@@ -1,0 +1,41 @@
+body {
+  font-family: Arial;
+  max-width: 450px;
+  margin: auto;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+}
+
+li {
+  background: #f4f4f4;
+  margin: 8px 0;
+  padding: 10px;
+  list-style: none;
+  border-left: 6px solid orange;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* signal dots */
+.signal {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.High { background: red; }
+.Medium { background: gold; }
+.Low { background: green; }
+
+button {
+  cursor: pointer;
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anti-Procrastination Coach</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            padding: 5px;
+            margin: 5px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        progress {
+            width: 300px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Anti-Procrastination Coach</h1>
+
+<input type="text" id="taskInput" placeholder="Enter task">
+<input type="datetime-local" id="deadlineInput">
+<select id="priorityInput">
+    <option value="1">Low</option>
+    <option value="2">Medium</option>
+    <option value="3">High</option>
+</select>
+<button id="addBtn">Add Task</button>
+
+<h3>Progress: <span id="progressText">0%</span></h3>
+<progress id="progressBar" value="0" max="100"></progress>
+
+<h3>Productivity Score: <span id="score">0</span></h3>
+
+<ul id="taskList"></ul>
+
+<audio id="alarmSound" src="sound.mp3"></audio>
+
+<script>
+let tasks = [];
+let productivityScore = 0;
+
+document.getElementById("addBtn").addEventListener("click", addTask);
+
+function addTask() {
+    const taskInput = document.getElementById("taskInput");
+    const deadlineInput = document.getElementById("deadlineInput");
+    const priorityInput = document.getElementById("priorityInput");
+
+    const taskText = taskInput.value.trim();
+    const deadline = deadlineInput.value;
+    const priority = parseInt(priorityInput.value);
+
+    if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    const task = {
+        text: taskText,
+        deadline: deadline,
+        priority: priority,
+        completed: false
+    };
+
+    tasks.push(task);
+    renderTasks();
+
+    taskInput.value = "";
+    deadlineInput.value = "";
+}
+
+function renderTasks() {
+    const taskList = document.getElementById("taskList");
+    taskList.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+            <span class="${task.completed ? 'completed' : ''}">
+                ${task.text} 
+                (${task.priority === 3 ? "High" : task.priority === 2 ? "Medium" : "Low"})
+            </span>
+            <button onclick="completeTask(${index})">Complete</button>
+            <button onclick="deleteTask(${index})">Delete</button>
+        `;
+
+        taskList.appendChild(li);
+    });
+
+    updateProgress();
+}
+
+function completeTask(index) {
+    if (!tasks[index].completed) {
+        tasks[index].completed = true;
+        productivityScore += tasks[index].priority * 10;
+        document.getElementById("score").textContent = productivityScore;
+        document.getElementById("alarmSound").play();
+    }
+
+    renderTasks();
+}
+
+function deleteTask(index) {
+    tasks.splice(index, 1);
+    renderTasks();
+}
+
+function updateProgress() {
+    const completedTasks = tasks.filter(task => task.completed).length;
+    const totalTasks = tasks.length;
+
+    const progress = totalTasks === 0 ? 0 : (completedTasks / totalTasks) * 100;
+
+    document.getElementById("progressBar").value = progress;
+    document.getElementById("progressText").textContent = progress.toFixed(0) + "%";
+}
+</script>
+
+</body>
+</html>
+<audio controls>
+  <source src="audio/song.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
